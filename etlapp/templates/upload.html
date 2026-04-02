@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ETL System</title>
+</head>
+<body>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3>Upload Student CSV</h3>
+        
+        {% if message %} 
+            <p style="color: green;">{{ message }}</p> 
+        {% endif %}
+        
+        <input type="file" name="csvfile" required>
+        <button type="submit">Run ETL</button>
+    </form>
+</body>
+</html>
